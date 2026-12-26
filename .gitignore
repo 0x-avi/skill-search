@@ -1,9 +1,16 @@
-__pycache__
-.venv
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
 .env
-cache
+cache/
 *.log
-*.txt
-lib
-*.html
-!packages.txt
+node_modules/
+frontend/dist/
+frontend/dist-demo/
+
+# Files the app creates; the sample datasets in data/ stay tracked
+data/scrapes/
+data/parsed/
+data/uploads/

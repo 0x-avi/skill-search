@@ -1,0 +1,16 @@
+services:
+  skill-search:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      # Only this machine; put an HTTPS proxy in front to open it up.
+      - "127.0.0.1:8000:8000"
+    environment:
+      SKILL_SEARCH_PASSWORD: ${SKILL_SEARCH_PASSWORD:?Set a password for the app}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    volumes:
+      - data:/app/data
+
+volumes:
+  data:
